@@ -1,5 +1,7 @@
 package com.charter.customerrewardpoints.service;
 
+import org.springframework.stereotype.Service;
+
 import java.math.BigDecimal;
 
 /**
@@ -13,6 +15,7 @@ import java.math.BigDecimal;
  *     in addition to the first 50 points.</li>
  * </ul>
  */
+@Service
 public class RewardCalculationService {
 
     private static final BigDecimal FIFTY = BigDecimal.valueOf(50);
