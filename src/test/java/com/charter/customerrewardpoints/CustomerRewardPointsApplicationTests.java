@@ -1,4 +1,4 @@
-package com.charter.customer_reward_points;
+package com.charter.customerrewardpoints;
 
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.SpringBootTest;
