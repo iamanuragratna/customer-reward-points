@@ -4,6 +4,7 @@ import com.charter.customerrewardpoints.dto.MonthlyReward;
 import com.charter.customerrewardpoints.dto.RewardSummary;
 import com.charter.customerrewardpoints.entity.Customer;
 import com.charter.customerrewardpoints.entity.Transaction;
+import com.charter.customerrewardpoints.exception.CustomerNotFoundException;
 import com.charter.customerrewardpoints.repository.CustomerRepository;
 import com.charter.customerrewardpoints.repository.TransactionRepository;
 import org.springframework.stereotype.Service;
@@ -44,8 +45,7 @@ public class RewardService {
 
         Customer customer = customerRepository.findById(customerId)
                 .orElseThrow(() ->
-                        new IllegalArgumentException(
-                                "Customer not found: " + customerId));
+                new CustomerNotFoundException(customerId));
 
         List<Transaction> transactions =
                 transactionRepository.findByCustomerId(customerId);

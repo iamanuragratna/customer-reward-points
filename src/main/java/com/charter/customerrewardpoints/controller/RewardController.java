@@ -31,6 +31,11 @@ public class RewardController {
     public ResponseEntity<RewardSummary> getRewards(
             @PathVariable Long customerId) {
 
+        if (customerId <= 0) {
+            throw new IllegalArgumentException(
+                    "Customer ID must be greater than zero");
+        }
+
         return ResponseEntity.ok(
                 rewardService.getRewardSummary(customerId)
         );
